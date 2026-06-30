@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #0b0e11;
+  --foreground: #e1e2e7;
+  --card: #191c1f;
+  --card-foreground: #e1e2e7;
+  --popover: #1d2023;
+  --popover-foreground: #e1e2e7;
+  --primary: #adc6ff;
+  --primary-foreground: #002e69;
+  --secondary: #00ffa3;
+  --secondary-foreground: #002111;
+  --muted: #1d2023;
+  --muted-foreground: #8c909f;
+  --accent: #1d2023;
+  --accent-foreground: #e1e2e7;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --border: rgba(255, 255, 255, 0.05);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #adc6ff;
+  --sidebar: #191c1f;
+  --sidebar-foreground: #e1e2e7;
+  --sidebar-primary: #adc6ff;
+  --sidebar-primary-foreground: #002e69;
+  --sidebar-accent: #1d2023;
+  --sidebar-accent-foreground: #e1e2e7;
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-ring: #adc6ff;
+}
+
+@theme {
+  --color-surface-container-low: #191c1f;
+  --color-inverse-on-surface: #2e3134;
+  --color-tertiary-fixed: #ffdad7;
+  --color-on-tertiary-container: #5c0008;
+  --color-on-surface: #e1e2e7;
+  --color-inverse-primary: #005ac2;
+  --color-on-secondary-fixed-variant: #005231;
+  --color-outline: #8c909f;
+  --color-on-secondary: #003920;
+  --color-surface-bright: #37393d;
+  --color-on-secondary-fixed: #002111;
+  --color-background-accent: #161A1E;
+  --color-surface-container-high: #272a2e;
+  --color-secondary-fixed: #52ffac;
+  --color-secondary-custom: #f5fff5;
+  --color-on-background: #e1e2e7;
+  --color-surface-glass: rgba(255, 255, 255, 0.03);
+  --color-background-custom: #111417;
+  --color-tertiary: #ffb3ae;
+  --color-on-primary-fixed-variant: #004494;
+  --color-surface: #111417;
+  --color-primary-fixed-dim: #adc6ff;
+  --color-on-tertiary: #68000b;
+  --color-border-glow: rgba(58, 134, 255, 0.3);
+  --color-error-container: #93000a;
+  --color-surface-dim: #111417;
+  --color-on-primary: #002e69;
+  --color-on-error: #690005;
+  --color-on-tertiary-fixed: #410004;
+  --color-primary: #adc6ff;
+  --color-on-primary-container: #00285d;
+  --color-tertiary-container: #ff5352;
+  --color-surface-container: #1d2023;
+  --color-outline-variant: #414754;
+  --color-primary-fixed: #d8e2ff;
+  --color-on-primary-fixed: #001a41;
+  --color-secondary-fixed-dim: #00e290;
+  --color-primary-container: #4c8eff;
+  --color-on-error-container: #ffdad6;
+  --color-inverse-surface: #e1e2e7;
+  --color-surface-container-highest: #323538;
+  --color-error: #ffb4ab;
+  --color-on-secondary-container: #007146;
+  --color-secondary-container: #00ffa3;
+  --color-surface-tint: #adc6ff;
+  --color-on-tertiary-fixed-variant: #930014;
+  --color-text-muted: #8A919E;
+  --color-on-surface-variant: #c2c6d6;
+  --color-tertiary-fixed-dim: #ffb3ae;
+  --color-surface-container-lowest: #0b0e11;
+  --color-surface-variant: #323538;
+
+  --radius-default: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  --spacing-gutter: 16px;
+  --spacing-container-margin: 24px;
+  --spacing-section-gap: 80px;
+  --spacing-element-gap: 12px;
+  --spacing-unit: 4px;
+
+  --font-label-caps: var(--font-sans);
+  --font-headline-lg: var(--font-sans);
+  --font-data-sm: var(--font-mono);
+  --font-data-lg: var(--font-mono);
+  --font-headline-lg-mobile: var(--font-sans);
+  --font-display-lg: var(--font-sans);
+  --font-body-md: var(--font-sans);
+
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 16px;
+  --text-label-caps--letter-spacing: 0.05em;
+  --text-label-caps--font-weight: 700;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-data-sm: 14px;
+  --text-data-sm--line-height: 20px;
+  --text-data-sm--font-weight: 500;
+
+  --text-data-lg: 20px;
+  --text-data-lg--line-height: 28px;
+  --text-data-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 800;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background-color: #0b0e11;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+    background-size: 40px 40px;
+    color: #e1e2e7;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+}
+.glass-card:hover {
+  border-color: rgba(58, 134, 255, 0.3);
+}
+.primary-glow {
+  box-shadow: 0 0 20px rgba(76, 142, 255, 0.25);
+}
+.success-glow {
+  box-shadow: 0 0 20px rgba(0, 255, 163, 0.2);
+}
+.ticker-scroll {
+  animation: ticker 30s linear infinite;
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.step-connector {
+  background: linear-gradient(90deg, #adc6ff 0%, #00ffa3 100%);
+  height: 2px;
+  width: 100%;
+}
